@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { useRouter } from "next/router";
 import Header from "../components/Header";
 import ServiceCard from "../components/ServiceCard";
 import Socials from "../components/Socials";
@@ -15,6 +16,7 @@ import Cursor from "../components/Cursor";
 import data from "../data/portfolio.json";
 
 export default function Home() {
+  const router = useRouter();
   // Ref
   const workRef = useRef();
   const aboutRef = useRef();
@@ -22,6 +24,15 @@ export default function Home() {
   const textTwo = useRef();
   const textThree = useRef();
   const textFour = useRef();
+
+  // Handle project navigation
+  const handleProjectClick = (project) => {
+    if (project.isInternal) {
+      router.push(project.url);
+    } else {
+      window.open(project.url);
+    }
+  };
 
   // Handling Scroll
   const handleWorkScroll = () => {
@@ -103,7 +114,7 @@ export default function Home() {
                 img={project.imageSrc}
                 name={project.title}
                 description={project.description}
-                onClick={() => window.open(project.url)}
+                onClick={() => handleProjectClick(project)}
               />
             ))}
           </div>
@@ -122,7 +133,7 @@ export default function Home() {
           </div>
         </div>
         {/* This button should not go into production */}
-        {process.env.NODE_ENV === "development" && (
+        {process.env.NODE_ENV !== "production" && false && (
           <div className="fixed bottom-5 right-5">
             <Link href="/edit">
               <Button type="primary">Edit Data</Button>
